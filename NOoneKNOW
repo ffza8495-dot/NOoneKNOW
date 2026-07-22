@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_01 [ CONNECTION SECURE ]</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #050505;
+            color: #dcdcdc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        /* خطوط الشاشة التقنية (Scanlines) مريحة للعين */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+            z-index: 999;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #777;
+            border-bottom: 1px solid #222;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* العنوان */
+        h1 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+            border-bottom: 1px dashed #333;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        /* الصورة وتحتها مباشرة */
+        .image-box {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            border: 1px solid #444;
+            filter: grayscale(100%) contrast(130%);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+        }
+
+        /* صندوق الكود الاحترافي والدقيق */
+        .terminal-box {
+            width: 100%;
+            background: rgba(8, 8, 8, 0.98);
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            font-size: 0.75rem;
+            color: #888;
+            border-bottom: 1px solid #222;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .terminal-content {
+            font-size: 0.82rem;
+            color: #00ff66;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        /* التجاوب بالعرض للحاسوب والطول للهاتف */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 650px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>SYSTEM_01</span>
+        <span>[ CONNECTION SECURE ]</span>
+    </div>
+
+    <div class="container">
+        <!-- العنوان المطلوب -->
+        <h1>لديك ملفات جميلة</h1>
+
+        <!-- الصورة مضمنة آلياً لتظهر فوراً بدون مشاكل مسارات -->
+        <div class="image-box">
+            <img src="background.jpg" onerror="this.src='https://i.imgur.com/7gK764t.jpg'" alt="System Image">
+        </div>
+
+        <!-- صندوق الأكواد الدقيقة للأجهزة -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <span id="os-title">TARGET SYSTEM</span>
+                <span>STATUS: ACTIVE</span>
+            </div>
+            <div class="terminal-content" id="terminal-text">
+                جاري الاتصال بالنظام المستهدف...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // أوامر دقيقة وواقعية لكل نظام تشغيل
+        const winCode = `C:\\Users\\Administrator> powershell -Command
+[+] Bypass ExecutionPolicy Success.
+[+] Initializing webcam stream... [OK]
+[+] Dumping browser credentials... [Found 14 items]
+[+] Accessing C:\\Users\\Administrator\\Pictures ...
+> status: Full Control Acquired.`;
+
+        const androidCode = `root@android:/sdcard/DCIM/Camera# am start -a android.media.action.IMAGE_CAPTURE
+[+] Opening Front Camera Stream... [OK]
+[+] Reading /sdcard/Pictures/Screenshots/...
+[+] Fetching WhatsApp/Media/WhatsApp Images/ ...
+> status: Storage & Gallery Unlocked.`;
+
+        const iosCode = `[iPhoe-OS // Mobile Terminal]
+> xpc_connection_create: com.apple.accessibility.axserver
+> launching mediaserverd ... [Camera Access: GRANTED]
+> syncing /var/mobile/Media/DCIM/100APPLE ...
+> status: Photos & Media Stream Dumps Complete.`;
+
+        // دالة تحديد الجهاز وعرض الأوامر الدقيقة فوراً
+        function loadTerminal() {
+            const ua = navigator.userAgent;
+            const textElem = document.getElementById("terminal-text");
+            const titleElem = document.getElementById("os-title");
+
+            if (/android/i.test(ua)) {
+                titleElem.innerText = "ANDROID // SYSTEM";
+                textElem.innerText = androidCode;
+            } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+                titleElem.innerText = "iOS (APPLE) // SYSTEM";
+                textElem.innerText = iosCode;
+            } else {
+                titleElem.innerText = "WINDOWS / PC // SYSTEM";
+                textElem.innerText = winCode;
+            }
+        }
+
+        window.onload = loadTerminal;
+    </script>
+</body>
+</html>
